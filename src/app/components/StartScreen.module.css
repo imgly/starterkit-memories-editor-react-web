@@ -1,0 +1,270 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(560px, 100%);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 12px 16px 16px;
+  border-radius: 16px;
+  background: #f4f4f5;
+  box-shadow:
+    0 0 2px 0 rgb(46 46 47 / 25%),
+    0 4px 6px -2px rgb(46 46 47 / 12%),
+    0 2px 2.5px -2px rgb(46 46 47 / 12%),
+    0 1px 1.75px -2px rgb(46 46 47 / 12%);
+}
+
+/* Files are dragged over the card. */
+.card.dropTarget {
+  outline: 2px dashed #471aff;
+  outline-offset: -2px;
+  background: #f1eeff;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cardTitle {
+  color: #161617;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.36px;
+  line-height: 28px;
+  text-align: center;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.uploadZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 240px;
+  padding: 32px;
+  transition: background-color 0.2s;
+  border: 1px dashed rgb(22 22 23 / 30%);
+  border-radius: 8px;
+  color: #161617;
+  text-align: center;
+  cursor: pointer;
+}
+
+.uploadZone:hover,
+.uploadZone:focus-within,
+.dropTarget .uploadZone {
+  border-color: #471aff;
+  background-color: rgb(71 26 255 / 3%);
+}
+
+/* With media, the zone stays and the tiles show under it. */
+.uploadZone.compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 0;
+  padding: 16px;
+}
+
+.compact .uploadTitle {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compact .hint {
+  flex: none;
+}
+
+.uploadTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.36px;
+  line-height: 28px;
+}
+
+.hint {
+  flex: 1;
+  color: rgb(22 22 23 / 65%);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.chooseButton,
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(71 26 255 / 30%);
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 16%) 0%,
+      rgb(255 255 255 / 0%) 100%
+    ),
+    #471aff;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.14px;
+  line-height: 20px;
+}
+
+.chooseButton {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.listActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: rgb(22 22 23 / 65%);
+}
+
+/* The tooltip shows at once, above the button and aligned to its right edge. */
+.iconButton {
+  position: relative;
+}
+
+.iconButton::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 8px;
+  transition: opacity 0.1s;
+  border-radius: 6px;
+  background: #161617;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: left;
+  content: attr(data-tooltip);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iconButton:hover::after,
+.iconButton:focus-visible::after {
+  opacity: 1;
+}
+
+.iconButton:hover {
+  background: rgb(22 22 23 / 6%);
+  color: #161617;
+}
+
+.iconButton[aria-pressed='true'] {
+  background: rgb(71 26 255 / 8%);
+  color: #471aff;
+}
+
+.titleInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgb(22 22 23 / 15%);
+  border-radius: 8px;
+  background: #fff;
+  color: #161617;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.titleInput:focus-visible {
+  outline-offset: 0;
+}
+
+.notice {
+  width: 100%;
+  color: #c8102e;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  padding: 10px 16px;
+  transition: background 0.1s;
+  font-size: 18px;
+}
+
+.primaryButton:hover:enabled {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 24%) 0%,
+      rgb(255 255 255 / 0%) 100%
+    ),
+    #471aff;
+}
+
+.primaryButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.secondaryButton {
+  border: 1px solid rgb(22 22 23 / 15%);
+  border-radius: 8px;
+  background: #fff;
+  color: #161617;
+  font-weight: 500;
+  letter-spacing: 0.14px;
+  line-height: 20px;
+}
+
+.secondaryButton:hover {
+  background: #f2f2f4;
+}
