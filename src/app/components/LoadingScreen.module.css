@@ -1,0 +1,81 @@
+.loading {
+  display: flex;
+  position: absolute;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  inset: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: min(100vw, 480px);
+  margin: 0;
+  padding: 32px;
+  list-style: none;
+}
+
+.grid li {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgb(236 236 238 / 30%);
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+}
+
+.grid li.visible {
+  transform: scale(0.9);
+}
+
+.grid img {
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s ease-in-out;
+  opacity: 0;
+  object-fit: cover;
+}
+
+.grid .visible img {
+  opacity: 1;
+}
+
+/* The text stays readable over the flashing media. */
+.message {
+  position: absolute;
+  padding: 56px 72px;
+  background: radial-gradient(closest-side, white 65%, transparent);
+  text-align: center;
+}
+
+/* The grid fades in first, then the heading, then the line under it. */
+.grid,
+.message h2,
+.message p {
+  animation: enter 0.6s ease-in backwards;
+}
+
+.message h2 {
+  margin: 0 0 8px;
+  animation-delay: 0.3s;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.message p {
+  margin: 0;
+  animation-delay: 0.6s;
+}
+
+.message svg {
+  display: inline-block;
+  vertical-align: text-bottom;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
